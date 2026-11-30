@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "render:mp4": "hyperframes render public/hyperframes-scene.html --output dist/antigravity-reel.mp4"
+    "render:mp4": "hyperframes render video --fps 60 --quality looks -o dist/antigravity-reel.mp4"
   },
   "dependencies": {
     "lucide-react": "^0.487.0",

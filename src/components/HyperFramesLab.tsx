@@ -12,7 +12,7 @@ const ACTS = [
 const CLI_RECIPES = [
   {
     tool: 'HyperFrames (HTML → 60fps MP4)',
-    cmd: 'hyperframes render public/hyperframes-scene.html --output dist/antigravity-reel.mp4',
+    cmd: 'hyperframes render video --fps 60 --quality looks -o dist/antigravity-reel.mp4',
   },
   {
     tool: 'ManimGX (GPU Math & 3D Video)',
