@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Motion Reel — HyperFrames / Bang Motion Scene</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #060608;
+        color: #f4f4f5;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      #stage {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.14), transparent 55%),
+          radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
+          #060608;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: -40px;
+        background-image:
+          linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        transform-origin: center;
+      }
+      .act {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .kicker {
+        font-family: ui-monospace, monospace;
+        font-size: clamp(11px, 1.2vw, 14px);
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #34d399;
+        margin-bottom: 18px;
+      }
+      .hero-title {
+        font-size: clamp(36px, 6.2vw, 84px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 0.96;
+        text-align: center;
+        max-width: 920px;
+      }
+      .hero-title em {
+        font-style: italic;
+        font-weight: 400;
+        color: #a7f3d0;
+      }
+      .sub {
+        margin-top: 20px;
+        font-size: clamp(14px, 1.5vw, 19px);
+        color: #a1a1aa;
+        max-width: 620px;
+        text-align: center;
+        line-height: 1.55;
+      }
+      .pill-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(120px, 1fr));
+        gap: 12px;
+        margin-top: 28px;
+        width: min(760px, 92vw);
+      }
+      .pill {
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(24,24,27,0.78);
+        backdrop-filter: blur(8px);
+        border-radius: 12px;
+        padding: 14px 16px;
+        text-align: left;
+      }
+      .pill small {
+        display: block;
+        font-family: ui-monospace, monospace;
+        font-size: 10px;
+        color: #34d399;
+        margin-bottom: 4px;
+      }
+      .pill strong {
+        font-size: 14px;
+        color: #fafafa;
+      }
+      .orbit-ring {
+        position: absolute;
+        width: min(440px, 62vmin);
+        height: min(440px, 62vmin);
+        border-radius: 50%;
+        border: 1px dashed rgba(52, 211, 153, 0.35);
+      }
+      .orbit-ring-2 {
+        position: absolute;
+        width: min(300px, 42vmin);
+        height: min(300px, 42vmin);
+        border-radius: 50%;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+      }
+      .metric-row {
+        display: flex;
+        gap: 36px;
+        margin-top: 28px;
+      }
+      .metric {
+        text-align: center;
+      }
+      .metric .num {
+        font-size: clamp(32px, 4.5vw, 56px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        color: #fff;
+      }
+      .metric .lbl {
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        color: #71717a;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .hud {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        color: #71717a;
+      }
+      .progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: rgba(255,255,255,0.08);
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #34d399, #38bdf8, #a78bfa);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div class="grid-bg" id="gridBg"></div>
+      <div class="orbit-ring" id="ring1" style="left:50%;top:50%;transform:translate(-50%,-50%)"></div>
+      <div class="orbit-ring-2" id="ring2" style="left:50%;top:50%;transform:translate(-50%,-50%)"></div>
+
+      <!-- ACT 1: 0s - 2.6s -->
+      <section class="act" id="act1">
+        <div class="kicker">ANTIGRAVITY × GEMINI 4 NEON</div>
+        <h1 class="hero-title">Code That Moves<br /><em>Like Cinema.</em></h1>
+        <p class="sub">Single-file HTML motion timeline compatible with Bang Motion &amp; HeyGen HyperFrames 60fps MP4 rendering.</p>
+      </section>
+
+      <!-- ACT 2: 2.6s - 5.6s -->
+      <section class="act" id="act2">
+        <div class="kicker">20-TOOL AI MOTION PIPELINE</div>
+        <h2 class="hero-title" style="font-size:clamp(28px,4.2vw,54px)">Skills, 3D, Audio &amp; GPU Render</h2>
+        <div class="pill-grid" id="pillGrid">
+          <div class="pill"><small>01 · EASING</small><strong>Emil Kowalski</strong></div>
+          <div class="pill"><small>02 · SHOTS</small><strong>Video ShotCraft</strong></div>
+          <div class="pill"><small>03 · 3D WEBGL</small><strong>img2threejs</strong></div>
+          <div class="pill"><small>04 · CUTAWAY</small><strong>Anatomy ISO</strong></div>
+          <div class="pill"><small>05 · AUDIO</small><strong>Tone.js Foley</strong></div>
+          <div class="pill"><small>06 · MATH GPU</small><strong>ManimGX</strong></div>
+          <div class="pill"><small>07 · RUST FX</small><strong>EffectCraft</strong></div>
+          <div class="pill"><small>08 · 60FPS MP4</small><strong>HyperFrames</strong></div>
+        </div>
+      </section>
+
+      <!-- ACT 3: 5.6s - 8.2s -->
+      <section class="act" id="act3">
+        <div class="kicker">CALIBRATED ENGINE METRICS</div>
+        <h2 class="hero-title" style="font-size:clamp(28px,4.4vw,58px)">Zero Keyframe Tedium.</h2>
+        <div class="metric-row">
+          <div class="metric"><div class="num" id="mTools">20</div><div class="lbl">Integrated Tools</div></div>
+          <div class="metric"><div class="num" id="mFps">60</div><div class="lbl">Deterministic FPS</div></div>
+          <div class="metric"><div class="num" id="mSkills">130+</div><div class="lbl">Agent Skills</div></div>
+        </div>
+      </section>
+
+      <!-- ACT 4: 8.2s - 10.0s -->
+      <section class="act" id="act4">
+        <div class="kicker">READY FOR EXPORT</div>
+        <h2 class="hero-title" style="font-size:clamp(30px,5vw,68px)">hyperframes render</h2>
+        <p class="sub">Deterministic HTML → Chromium → FFmpeg MP4 pipeline running right on your local workstation.</p>
+      </section>
+
+      <div class="hud">
+        <span>SCENE: ANTIGRAVITY_REEL_V1</span>
+        <span id="timecode">00:00.00 / 00:10.00 · 60 FPS</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <script>
+      const DURATION = 10000;
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeOutQuint = (t) => 1 - Math.pow(1 - clamp01(t), 5);
+      const easeInOut = (t) => {
+        const x = clamp01(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+
+      const act1 = document.getElementById('act1');
+      const act2 = document.getElementById('act2');
+      const act3 = document.getElementById('act3');
+      const act4 = document.getElementById('act4');
+      const pills = Array.from(document.querySelectorAll('.pill'));
+      const gridBg = document.getElementById('gridBg');
+      const ring1 = document.getElementById('ring1');
+      const ring2 = document.getElementById('ring2');
+      const timecode = document.getElementById('timecode');
+      const progressFill = document.getElementById('progressFill');
+
+      function actWindow(t, start, end) {
+        const fadeIn = easeOutQuint((t - start) / 480);
+        const fadeOut = 1 - easeInOut((t - (end - 380)) / 380);
+        const opacity = t < start || t > end ? 0 : Math.min(fadeIn, fadeOut);
+        const y = (1 - fadeIn) * 32 - (1 - fadeOut) * 20;
+        const scale = 0.96 + fadeIn * 0.04;
+        return { opacity, y, scale };
+      }
+
+      function renderFrame(ms) {
+        const t = ((ms % DURATION) + DURATION) % DURATION;
+        const pct = (t / DURATION) * 100;
+        progressFill.style.width = pct.toFixed(2) + '%';
+        const sec = (t / 1000).toFixed(2).padStart(5, '0');
+        timecode.textContent = `00:${sec} / 00:10.00 · 60 FPS`;
+
+        // Parallax studio backdrop & orbital rings
+        const rot = (t / DURATION) * 360;
+        gridBg.style.transform = `translate3d(${Math.sin(t / 1800) * 14}px, ${Math.cos(t / 2000) * 10}px, 0)`;
+        ring1.style.transform = `translate(-50%,-50%) rotate(${rot}deg) scale(${0.92 + 0.08 * Math.sin(t / 900)})`;
+        ring2.style.transform = `translate(-50%,-50%) rotate(${-rot * 1.4}deg)`;
+
+        const a1 = actWindow(t, 0, 2700);
+        act1.style.opacity = a1.opacity;
+        act1.style.transform = `translateY(${a1.y}px) scale(${a1.scale})`;
+
+        const a2 = actWindow(t, 2550, 5650);
+        act2.style.opacity = a2.opacity;
+        act2.style.transform = `translateY(${a2.y}px) scale(${a2.scale})`;
+        pills.forEach((p, idx) => {
+          const local = easeOutQuint((t - (2700 + idx * 90)) / 420);
+          p.style.opacity = a2.opacity * local;
+          p.style.transform = `translateY(${(1 - local) * 18}px)`;
+        });
+
+        const a3 = actWindow(t, 5500, 8250);
+        act3.style.opacity = a3.opacity;
+        act3.style.transform = `translateY(${a3.y}px) scale(${a3.scale})`;
+
+        const a4 = actWindow(t, 8100, 10000);
+        act4.style.opacity = a4.opacity;
+        act4.style.transform = `translateY(${a4.y}px) scale(${a4.scale})`;
+      }
+
+      let playing = true;
+      let currentMs = 0;
+      let lastTs = performance.now();
+
+      function tick(now) {
+        const dt = now - lastTs;
+        lastTs = now;
+        if (playing) {
+          currentMs = (currentMs + dt) % DURATION;
+          renderFrame(currentMs);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.__seekTo = (ms) => {
+        playing = false;
+        currentMs = ms;
+        renderFrame(ms);
+      };
+      window.__setPlaying = (flag) => {
+        playing = flag;
+        lastTs = performance.now();
+      };
+      window.addEventListener('message', (e) => {
+        if (!e.data || typeof e.data !== 'object') return;
+        if (e.data.type === 'seek') window.__seekTo(Number(e.data.ms) || 0);
+        if (e.data.type === 'play') window.__setPlaying(Boolean(e.data.playing));
+      });
+
+      renderFrame(0);
+      requestAnimationFrame(tick);
+    </script>
+  </body>
+</html>

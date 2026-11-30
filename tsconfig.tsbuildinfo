@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/audiosynclab.tsx","./src/components/easinglab.tsx","./src/components/hyperframeslab.tsx","./src/components/kineticlab.tsx","./src/components/threeanatomylab.tsx","./src/data/tools.ts","./src/lib/audio.ts"],"version":"5.9.3"}
